@@ -5,6 +5,5 @@ import (
 )
 
 func SyncDatabase() {
-	DB.AutoMigrate(&models.User{})
-	DB.AutoMigrate(&models.Avatar{})
+	DB.AutoMigrate(&models.User{}, &models.Avatar{})
 }

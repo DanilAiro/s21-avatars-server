@@ -12,15 +12,15 @@ import (
 func init() {
 	initializers.LoadEnvVariables()
 	initializers.ConnectToDb(os.Getenv("DB"))
+	initializers.SyncDatabase()
 }
 
 func main() {
 	router := gin.Default()
 
 	router.GET("/api/get-avatars", handlers.GetAvatars)
-	router.POST("/api/create-avatar", func(c *gin.Context) {})
-	router.PATCH("/api/update-avatar", func(c *gin.Context) {})
-	router.DELETE("/api/delete-avatar", func(c *gin.Context) {})
+	router.POST("/api/create-avatar", handlers.CreateAvatar)
+	router.PATCH("/api/update-avatar", handlers.UpdateAvatar)
 
 	router.Run(":" + os.Getenv("PORT"))
 }
